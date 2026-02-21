@@ -23,7 +23,7 @@ The block supports full width alignment options (wide, full), custom dimensions,
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/telex-device-frames` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to the `/wp-content/plugins/device-frame-showcase` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Add the "Device Frame Showcase" block in the editor, upload or select an image, and choose your device frame.
 

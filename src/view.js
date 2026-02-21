@@ -4,7 +4,7 @@
 
 	function initDeviceFrames() {
 		var viewports = document.querySelectorAll(
-			'.wp-block-telex-block-telex-device-frames .tdf-device-viewport'
+			'.wp-block-device-frame-showcase .tdf-device-viewport'
 		);
 
 		viewports.forEach( function ( viewport ) {

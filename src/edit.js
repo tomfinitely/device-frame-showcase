@@ -20,11 +20,11 @@ import {
 import './editor.scss';
 
 const FRAME_OPTIONS = [
-	{ label: __( 'Browser', 'telex-device-frames' ), value: 'browser' },
-	{ label: __( 'iPhone', 'telex-device-frames' ), value: 'iphone' },
-	{ label: __( 'MacBook', 'telex-device-frames' ), value: 'macbook' },
-	{ label: __( 'iPad', 'telex-device-frames' ), value: 'ipad' },
-	{ label: __( 'Android Phone', 'telex-device-frames' ), value: 'android' },
+	{ label: __( 'Browser', 'device-frame-showcase' ), value: 'browser' },
+	{ label: __( 'iPhone', 'device-frame-showcase' ), value: 'iphone' },
+	{ label: __( 'MacBook', 'device-frame-showcase' ), value: 'macbook' },
+	{ label: __( 'iPad', 'device-frame-showcase' ), value: 'ipad' },
+	{ label: __( 'Android Phone', 'device-frame-showcase' ), value: 'android' },
 ];
 
 const FRAME_ICONS = {
@@ -138,11 +138,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Frame Settings', 'telex-device-frames' ) }
+					title={ __( 'Frame Settings', 'device-frame-showcase' ) }
 					initialOpen={ true }
 				>
 					<SelectControl
-						label={ __( 'Frame Type', 'telex-device-frames' ) }
+						label={ __( 'Frame Type', 'device-frame-showcase' ) }
 						value={ frameType }
 						options={ FRAME_OPTIONS }
 						onChange={ ( value ) =>
@@ -153,7 +153,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							label={ __(
 								'Address Bar URL',
-								'telex-device-frames'
+								'device-frame-showcase'
 							) }
 							value={ addressBarUrl }
 							onChange={ ( value ) =>
@@ -163,11 +163,11 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Size Constraints', 'telex-device-frames' ) }
+					title={ __( 'Size Constraints', 'device-frame-showcase' ) }
 					initialOpen={ false }
 				>
 					<UnitControl
-						label={ __( 'Min Width', 'telex-device-frames' ) }
+						label={ __( 'Min Width', 'device-frame-showcase' ) }
 						value={ minWidth }
 						units={ WIDTH_UNITS }
 						onChange={ ( value ) =>
@@ -177,7 +177,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<div style={ { marginTop: '16px' } }>
 						<UnitControl
-							label={ __( 'Max Width', 'telex-device-frames' ) }
+							label={ __( 'Max Width', 'device-frame-showcase' ) }
 							value={ maxWidth }
 							units={ WIDTH_UNITS }
 							onChange={ ( value ) =>
@@ -200,7 +200,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							>
 								{ __(
 									'Reset size constraints',
-									'telex-device-frames'
+									'device-frame-showcase'
 								) }
 							</Button>
 						</div>
@@ -248,11 +248,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										icon="format-image"
 										label={ __(
 											'Device Frame Showcase',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 										instructions={ __(
 											'Upload or select a screenshot to display inside the device frame.',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									>
 										<Button
@@ -261,7 +261,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										>
 											{ __(
 												'Select Image',
-												'telex-device-frames'
+												'device-frame-showcase'
 											) }
 										</Button>
 									</Placeholder>
@@ -285,7 +285,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									>
 										{ __(
 											'Replace',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									</Button>
 									<Button
@@ -296,7 +296,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									>
 										{ __(
 											'Remove',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									</Button>
 								</div>

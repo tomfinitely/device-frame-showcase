@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<artefact xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="artefact.xsd" name="Device Frame Showcase" slug="telex-device-frames" type="code-package" schemaVersion="2">
+<artefact xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="artefact.xsd" name="Device Frame Showcase" slug="device-frame-showcase" type="code-package" schemaVersion="2">
   <file path="readme.txt">
     <description>This file contains the readme information for the block.</description>
     <content><![CDATA[
@@ -27,7 +27,7 @@ The block supports full width alignment options (wide, full), custom dimensions,
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/telex-device-frames` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to the `/wp-content/plugins/device-frame-showcase` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Add the "Device Frame Showcase" block in the editor, upload or select an image, and choose your device frame.
 
@@ -57,7 +57,7 @@ No. The browser frame only renders a top chrome bar (with traffic-light dots and
 * Initial release with Browser, iPhone, MacBook, iPad, and Android Phone frames.
 ]]></content>
   </file>
-  <file path="telex-device-frames.php">
+  <file path="device-frame-showcase.php">
     <description>Main plugin file with block registration.</description>
     <content><![CDATA[<?php
 /**
@@ -66,26 +66,26 @@ No. The browser frame only renders a top chrome bar (with traffic-light dots and
  * Version:           0.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
- * Author:            WordPress Telex
+ * Author:            Tom Finley and WordPress Telex
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       telex-device-frames
+ * Text Domain:       device-frame-showcase
  *
- * @package TelexDeviceFrames
+ * @package DeviceFrameShowcase
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-if ( ! function_exists( 'telex_device_frames_block_init' ) ) {
+if ( ! function_exists( 'device_frame_showcase_block_init' ) ) {
 	/**
 	 * Registers the block using the metadata loaded from the `block.json` file.
 	 */
-	function telex_device_frames_block_init() {
+	function device_frame_showcase_block_init() {
 		register_block_type( __DIR__ . '/build/' );
 	}
-	add_action( 'init', 'telex_device_frames_block_init' );
+	add_action( 'init', 'device_frame_showcase_block_init' );
 }
 ]]></content>
   </file>
@@ -95,7 +95,7 @@ if ( ! function_exists( 'telex_device_frames_block_init' ) ) {
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "telex/block-telex-device-frames",
+	"name": "telex/block-device-frame-showcase",
 	"version": "0.1.0",
 	"title": "Device Frame Showcase",
 	"category": "media",
@@ -153,7 +153,7 @@ if ( ! function_exists( 'telex_device_frames_block_init' ) ) {
 			"text": false
 		}
 	},
-	"textdomain": "telex-device-frames",
+	"textdomain": "device-frame-showcase",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
@@ -199,11 +199,11 @@ import {
 import './editor.scss';
 
 const FRAME_OPTIONS = [
-	{ label: __( 'Browser', 'telex-device-frames' ), value: 'browser' },
-	{ label: __( 'iPhone', 'telex-device-frames' ), value: 'iphone' },
-	{ label: __( 'MacBook', 'telex-device-frames' ), value: 'macbook' },
-	{ label: __( 'iPad', 'telex-device-frames' ), value: 'ipad' },
-	{ label: __( 'Android Phone', 'telex-device-frames' ), value: 'android' },
+	{ label: __( 'Browser', 'device-frame-showcase' ), value: 'browser' },
+	{ label: __( 'iPhone', 'device-frame-showcase' ), value: 'iphone' },
+	{ label: __( 'MacBook', 'device-frame-showcase' ), value: 'macbook' },
+	{ label: __( 'iPad', 'device-frame-showcase' ), value: 'ipad' },
+	{ label: __( 'Android Phone', 'device-frame-showcase' ), value: 'android' },
 ];
 
 const FRAME_ICONS = {
@@ -317,11 +317,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Frame Settings', 'telex-device-frames' ) }
+					title={ __( 'Frame Settings', 'device-frame-showcase' ) }
 					initialOpen={ true }
 				>
 					<SelectControl
-						label={ __( 'Frame Type', 'telex-device-frames' ) }
+						label={ __( 'Frame Type', 'device-frame-showcase' ) }
 						value={ frameType }
 						options={ FRAME_OPTIONS }
 						onChange={ ( value ) =>
@@ -332,7 +332,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<TextControl
 							label={ __(
 								'Address Bar URL',
-								'telex-device-frames'
+								'device-frame-showcase'
 							) }
 							value={ addressBarUrl }
 							onChange={ ( value ) =>
@@ -342,11 +342,11 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Size Constraints', 'telex-device-frames' ) }
+					title={ __( 'Size Constraints', 'device-frame-showcase' ) }
 					initialOpen={ false }
 				>
 					<UnitControl
-						label={ __( 'Min Width', 'telex-device-frames' ) }
+						label={ __( 'Min Width', 'device-frame-showcase' ) }
 						value={ minWidth }
 						units={ WIDTH_UNITS }
 						onChange={ ( value ) =>
@@ -356,7 +356,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<div style={ { marginTop: '16px' } }>
 						<UnitControl
-							label={ __( 'Max Width', 'telex-device-frames' ) }
+							label={ __( 'Max Width', 'device-frame-showcase' ) }
 							value={ maxWidth }
 							units={ WIDTH_UNITS }
 							onChange={ ( value ) =>
@@ -379,7 +379,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							>
 								{ __(
 									'Reset size constraints',
-									'telex-device-frames'
+									'device-frame-showcase'
 								) }
 							</Button>
 						</div>
@@ -427,11 +427,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										icon="format-image"
 										label={ __(
 											'Device Frame Showcase',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 										instructions={ __(
 											'Upload or select a screenshot to display inside the device frame.',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									>
 										<Button
@@ -440,7 +440,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										>
 											{ __(
 												'Select Image',
-												'telex-device-frames'
+												'device-frame-showcase'
 											) }
 										</Button>
 									</Placeholder>
@@ -464,7 +464,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									>
 										{ __(
 											'Replace',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									</Button>
 									<Button
@@ -475,7 +475,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									>
 										{ __(
 											'Remove',
-											'telex-device-frames'
+											'device-frame-showcase'
 										) }
 									</Button>
 								</div>
@@ -509,7 +509,7 @@ $radius-macbook: 12px;
 $radius-ipad: 20px;
 $radius-android: 32px;
 
-.wp-block-telex-block-telex-device-frames {
+.wp-block-device-frame-showcase {
 	max-width: 100%;
 	margin-left: auto;
 	margin-right: auto;
@@ -821,7 +821,7 @@ $radius-android: 32px;
   <file path="src/editor.scss">
     <description>Editor-only styles for replace/remove controls.</description>
     <content><![CDATA[
-.wp-block-telex-block-telex-device-frames {
+.wp-block-device-frame-showcase {
 	position: relative;
 
 	.tdf-replace-controls {
@@ -841,7 +841,7 @@ $radius-android: 32px;
 
 	function initDeviceFrames() {
 		var viewports = document.querySelectorAll(
-			'.wp-block-telex-block-telex-device-frames .tdf-device-viewport'
+			'.wp-block-device-frame-showcase .tdf-device-viewport'
 		);
 
 		viewports.forEach( function ( viewport ) {
@@ -969,10 +969,10 @@ $image_markup = sprintf(
     <description>Package configuration for build scripts.</description>
     <content><![CDATA[
 {
-	"name": "telex-device-frames",
+	"name": "device-frame-showcase",
 	"version": "0.1.0",
 	"description": "Display screenshots inside beautiful device frames — browser, iPhone, MacBook, iPad, and Android.",
-	"author": "WordPress Telex",
+	"author": "Tom Finley and WordPress Telex",
 	"license": "GPL-2.0-or-later",
 	"main": "build/index.js",
 	"scripts": {

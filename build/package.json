@@ -1,8 +1,8 @@
 {
-    "name": "block-telex-device-frames",
+    "name": "block-device-frame-showcase",
     "version": "0.1.0",
     "description": "Display screenshots inside beautiful device frames \u2014 browser, iPhone, MacBook, iPad, and Android.",
-    "author": "telex block authoring tool",
+    "author": "",
     "license": "GPL-2.0-or-later",
     "main": "build/index.js",
     "scripts": {
