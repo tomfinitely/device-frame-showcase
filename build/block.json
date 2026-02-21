@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "telex/block-telex-device-frames",
+  "version": "0.1.0",
+  "title": "Device Frame Showcase",
+  "category": "media",
+  "icon": "laptop",
+  "description": "Display screenshots inside beautiful device frames — browser, iPhone, MacBook, iPad, and Android.",
+  "example": {
+    "attributes": {
+      "frameType": "browser",
+      "mediaUrl": "https://s.w.org/images/core/5.8/architecture-suspended.jpg",
+      "mediaAlt": "Example screenshot"
+    }
+  },
+  "attributes": {
+    "frameType": {
+      "type": "string",
+      "default": "browser"
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "addressBarUrl": {
+      "type": "string",
+      "default": "https://example.com"
+    },
+    "minWidth": {
+      "type": "string",
+      "default": ""
+    },
+    "maxWidth": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": false
+    },
+    "dimensions": {
+      "minHeight": false
+    },
+    "color": {
+      "background": false,
+      "text": false
+    }
+  },
+  "textdomain": "telex-device-frames",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

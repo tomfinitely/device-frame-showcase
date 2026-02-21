@@ -1,0 +1,320 @@
+
+$browser-chrome-bg: #e8e8e8;
+$browser-chrome-dark: #ddd;
+$device-color: #1a1a1a;
+$device-bezel: #2d2d2d;
+$device-screen-bg: #000;
+$macbook-base: #c4c4c4;
+$radius-browser: 8px;
+$radius-iphone: 40px;
+$radius-macbook: 12px;
+$radius-ipad: 20px;
+$radius-android: 32px;
+
+.wp-block-telex-block-telex-device-frames {
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+
+	&.tdf-frame--browser {
+		max-width: 960px;
+	}
+
+	&.tdf-frame--iphone {
+		max-width: 375px;
+		min-width: 260px;
+	}
+
+	&.tdf-frame--macbook {
+		max-width: 800px;
+		min-width: 400px;
+	}
+
+	&.tdf-frame--ipad {
+		max-width: 600px;
+		min-width: 320px;
+	}
+
+	&.tdf-frame--android {
+		max-width: 370px;
+		min-width: 260px;
+	}
+}
+
+/* ===========================
+   Browser Chrome
+   =========================== */
+
+.tdf-browser-chrome {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: $browser-chrome-bg;
+	padding: 10px 16px;
+	border-radius: $radius-browser $radius-browser 0 0;
+}
+
+.tdf-browser-dots {
+	display: flex;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.tdf-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	display: block;
+
+	&--red {
+		background: #ff5f56;
+	}
+
+	&--yellow {
+		background: #ffbd2e;
+	}
+
+	&--green {
+		background: #27c93f;
+	}
+}
+
+.tdf-browser-address-bar {
+	flex: 1;
+	background: #fff;
+	border-radius: 5px;
+	padding: 5px 12px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #666;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tdf-address-text {
+	user-select: none;
+	pointer-events: none;
+}
+
+/* Browser image — no bounding frame */
+.tdf-frame--browser .tdf-image-wrapper {
+	line-height: 0;
+}
+
+.tdf-frame--browser .tdf-image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* ===========================
+   Device Frames
+   =========================== */
+
+.tdf-device {
+	background: $device-color;
+	position: relative;
+}
+
+.tdf-device-screen {
+	background: $device-screen-bg;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.tdf-device-viewport {
+	overflow-y: auto;
+	overflow-x: hidden;
+	-webkit-overflow-scrolling: touch;
+	flex: 1 1 auto;
+}
+
+.tdf-device-viewport .tdf-image-wrapper {
+	line-height: 0;
+}
+
+.tdf-device-viewport .tdf-image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Scrollbar styling for viewports */
+.tdf-device-viewport {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+
+	&::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: rgba(255, 255, 255, 0.3);
+		border-radius: 2px;
+	}
+}
+
+/* ===========================
+   iPhone — 9:19.5 screen ratio
+   =========================== */
+
+.tdf-device--iphone {
+	border-radius: $radius-iphone;
+	padding: 16px;
+
+	.tdf-device-screen {
+		border-radius: calc(#{$radius-iphone} - 12px);
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 9 / 19.5;
+	}
+}
+
+.tdf-iphone-notch {
+	width: 120px;
+	height: 28px;
+	background: $device-color;
+	border-radius: 0 0 18px 18px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+	flex-shrink: 0;
+}
+
+.tdf-home-indicator {
+	width: 36%;
+	height: 5px;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
+	margin: 8px auto;
+	flex-shrink: 0;
+}
+
+/* ===========================
+   MacBook — 16:10 screen ratio
+   =========================== */
+
+.tdf-device--macbook {
+	border-radius: $radius-macbook $radius-macbook 0 0;
+	padding: 14px 14px 0;
+	background: $device-bezel;
+
+	.tdf-device-screen {
+		border-radius: 4px 4px 0 0;
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 16 / 10;
+	}
+}
+
+.tdf-macbook-base {
+	background: $macbook-base;
+	height: 16px;
+	border-radius: 0 0 4px 4px;
+	position: relative;
+	margin-top: 0;
+
+	/* Slight wider base */
+	margin-left: -24px;
+	margin-right: -24px;
+	border-radius: 0 0 8px 8px;
+}
+
+.tdf-macbook-notch {
+	width: 20%;
+	height: 4px;
+	background: #b0b0b0;
+	border-radius: 0 0 4px 4px;
+	margin: 0 auto;
+}
+
+/* ===========================
+   iPad — 3:4 screen ratio (portrait)
+   =========================== */
+
+.tdf-device--ipad {
+	border-radius: $radius-ipad;
+	padding: 20px;
+
+	.tdf-device-screen {
+		border-radius: 6px;
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 3 / 4;
+	}
+}
+
+/* ===========================
+   Android — 9:20 screen ratio
+   =========================== */
+
+.tdf-device--android {
+	border-radius: $radius-android;
+	padding: 14px;
+
+	.tdf-device-screen {
+		border-radius: calc(#{$radius-android} - 10px);
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 9 / 20;
+	}
+}
+
+.tdf-android-camera {
+	width: 12px;
+	height: 12px;
+	background: $device-bezel;
+	border-radius: 50%;
+	margin: 8px auto;
+	flex-shrink: 0;
+}
+
+.tdf-android-nav {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	padding: 8px 0;
+	flex-shrink: 0;
+
+	span {
+		display: block;
+		width: 10px;
+		height: 10px;
+		border: 1.5px solid rgba(255, 255, 255, 0.3);
+		border-radius: 50%;
+
+		&:first-child {
+			border-radius: 2px;
+		}
+
+		&:last-child {
+			border-radius: 50%;
+			border: none;
+			width: 0;
+			height: 0;
+			border-left: 6px solid rgba(255, 255, 255, 0.3);
+			border-top: 5px solid transparent;
+			border-bottom: 5px solid transparent;
+		}
+	}
+}
+
+/* ===========================
+   Placeholder in devices
+   =========================== */
+
+.tdf-device .components-placeholder {
+	min-height: 200px;
+	border-radius: 0;
+}

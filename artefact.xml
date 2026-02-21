@@ -1,0 +1,993 @@
+<?xml version="1.0"?>
+<artefact xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="artefact.xsd" name="Device Frame Showcase" slug="telex-device-frames" type="code-package" schemaVersion="2">
+  <file path="readme.txt">
+    <description>This file contains the readme information for the block.</description>
+    <content><![CDATA[
+=== Device Frame Showcase ===
+
+Contributors:      WordPress Telex
+Tags:              block, device, mockup, frame, screenshot
+Tested up to:      6.8
+Stable tag:        0.1.0
+License:           GPLv2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Display your screenshots inside beautiful device frames — browser windows, iPhones, MacBooks, iPads, and Android phones.
+
+== Description ==
+
+Device Frame Showcase lets you wrap any image in a realistic device mockup directly in the WordPress block editor. Choose from several frame types:
+
+- **Browser** — A minimal top-bar chrome (traffic-light dots and address bar) that sits above the image with no surrounding border, perfect for showcasing web designs.
+- **iPhone** — A modern smartphone frame with rounded corners and a notch, with the image scrollable inside the viewport area.
+- **MacBook** — A laptop frame with a screen bezel and keyboard base, scrollable image content.
+- **iPad** — A tablet frame with slim bezels and home indicator, scrollable image.
+- **Android Phone** — A modern Android device frame with a punch-hole camera, scrollable image.
+
+The block supports full width alignment options (wide, full), custom dimensions, and spacing controls — everything you would expect from a core WordPress block. On the front end, device frames allow vertical scrolling so visitors can explore tall screenshots interactively.
+
+== Installation ==
+
+1. Upload the plugin files to the `/wp-content/plugins/telex-device-frames` directory, or install the plugin through the WordPress plugins screen directly.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Add the "Device Frame Showcase" block in the editor, upload or select an image, and choose your device frame.
+
+== Frequently Asked Questions ==
+
+= Can I change the frame type after inserting the block? =
+
+Yes! Use the block inspector sidebar to switch between Browser, iPhone, MacBook, iPad, and Android Phone at any time.
+
+= Does the image scroll inside device frames? =
+
+Yes. When a device frame (iPhone, MacBook, iPad, Android) is selected, the image area is scrollable on the front end, allowing visitors to explore tall screenshots.
+
+= Does the browser frame wrap the entire image? =
+
+No. The browser frame only renders a top chrome bar (with traffic-light dots and an address bar) above the image. There is no surrounding border or bounding frame.
+
+== Screenshots ==
+
+1. Browser frame applied to a website screenshot.
+2. iPhone frame with a scrollable app screenshot.
+3. Inspector panel showing frame type selection.
+
+== Changelog ==
+
+= 0.1.0 =
+* Initial release with Browser, iPhone, MacBook, iPad, and Android Phone frames.
+]]></content>
+  </file>
+  <file path="telex-device-frames.php">
+    <description>Main plugin file with block registration.</description>
+    <content><![CDATA[<?php
+/**
+ * Plugin Name:       Device Frame Showcase
+ * Description:       Display screenshots inside beautiful device frames — browser, iPhone, MacBook, iPad, and Android.
+ * Version:           0.1.0
+ * Requires at least: 6.6
+ * Requires PHP:      7.4
+ * Author:            WordPress Telex
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       telex-device-frames
+ *
+ * @package TelexDeviceFrames
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+if ( ! function_exists( 'telex_device_frames_block_init' ) ) {
+	/**
+	 * Registers the block using the metadata loaded from the `block.json` file.
+	 */
+	function telex_device_frames_block_init() {
+		register_block_type( __DIR__ . '/build/' );
+	}
+	add_action( 'init', 'telex_device_frames_block_init' );
+}
+]]></content>
+  </file>
+  <file path="src/block.json">
+    <description>Block metadata including attributes for frame type and image.</description>
+    <content><![CDATA[
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "telex/block-telex-device-frames",
+	"version": "0.1.0",
+	"title": "Device Frame Showcase",
+	"category": "media",
+	"icon": "laptop",
+	"description": "Display screenshots inside beautiful device frames — browser, iPhone, MacBook, iPad, and Android.",
+	"example": {
+		"attributes": {
+			"frameType": "browser",
+			"mediaUrl": "https://s.w.org/images/core/5.8/architecture-suspended.jpg",
+			"mediaAlt": "Example screenshot"
+		}
+	},
+	"attributes": {
+		"frameType": {
+			"type": "string",
+			"default": "browser"
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"addressBarUrl": {
+			"type": "string",
+			"default": "https://example.com"
+		},
+		"minWidth": {
+			"type": "string",
+			"default": ""
+		},
+		"maxWidth": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": false
+		},
+		"dimensions": {
+			"minHeight": false
+		},
+		"color": {
+			"background": false,
+			"text": false
+		}
+	},
+	"textdomain": "telex-device-frames",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
+]]></content>
+  </file>
+  <file path="src/index.js">
+    <description>Registers the block type.</description>
+    <content><![CDATA[
+import { registerBlockType } from '@wordpress/blocks';
+import './style.scss';
+import Edit from './edit';
+import metadata from './block.json';
+
+registerBlockType( metadata.name, {
+	edit: Edit,
+} );
+]]></content>
+  </file>
+  <file path="src/edit.js">
+    <description>Edit component with frame type selector, media upload, and live preview.</description>
+    <content><![CDATA[
+import { __ } from '@wordpress/i18n';
+import {
+	useBlockProps,
+	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
+	BlockControls,
+} from '@wordpress/block-editor';
+import {
+	PanelBody,
+	SelectControl,
+	Button,
+	TextControl,
+	Placeholder,
+	ToolbarGroup,
+	ToolbarButton,
+	__experimentalUnitControl as UnitControl,
+} from '@wordpress/components';
+import './editor.scss';
+
+const FRAME_OPTIONS = [
+	{ label: __( 'Browser', 'telex-device-frames' ), value: 'browser' },
+	{ label: __( 'iPhone', 'telex-device-frames' ), value: 'iphone' },
+	{ label: __( 'MacBook', 'telex-device-frames' ), value: 'macbook' },
+	{ label: __( 'iPad', 'telex-device-frames' ), value: 'ipad' },
+	{ label: __( 'Android Phone', 'telex-device-frames' ), value: 'android' },
+];
+
+const FRAME_ICONS = {
+	browser: '🌐',
+	iphone: '📱',
+	macbook: '💻',
+	ipad: '📋',
+	android: '📱',
+};
+
+const WIDTH_UNITS = [
+	{ value: 'px', label: 'px', default: 300 },
+	{ value: '%', label: '%', default: 50 },
+	{ value: 'vw', label: 'vw', default: 50 },
+	{ value: 'em', label: 'em', default: 20 },
+	{ value: 'rem', label: 'rem', default: 20 },
+];
+
+function BrowserChrome( { addressBarUrl } ) {
+	return (
+		<div className="tdf-browser-chrome">
+			<div className="tdf-browser-dots">
+				<span className="tdf-dot tdf-dot--red"></span>
+				<span className="tdf-dot tdf-dot--yellow"></span>
+				<span className="tdf-dot tdf-dot--green"></span>
+			</div>
+			<div className="tdf-browser-address-bar">
+				<span className="tdf-address-text">{ addressBarUrl }</span>
+			</div>
+		</div>
+	);
+}
+
+function DeviceFrame( { frameType, children } ) {
+	if ( frameType === 'browser' ) {
+		return <>{ children }</>;
+	}
+	return (
+		<div className={ `tdf-device tdf-device--${ frameType }` }>
+			<div className="tdf-device-screen">
+				{ frameType === 'iphone' && (
+					<div className="tdf-iphone-notch"></div>
+				) }
+				{ frameType === 'android' && (
+					<div className="tdf-android-camera"></div>
+				) }
+				<div className="tdf-device-viewport">
+					{ children }
+				</div>
+				{ ( frameType === 'iphone' || frameType === 'ipad' ) && (
+					<div className="tdf-home-indicator"></div>
+				) }
+				{ frameType === 'android' && (
+					<div className="tdf-android-nav">
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+				) }
+			</div>
+			{ frameType === 'macbook' && (
+				<div className="tdf-macbook-base">
+					<div className="tdf-macbook-notch"></div>
+				</div>
+			) }
+		</div>
+	);
+}
+
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		frameType,
+		mediaId,
+		mediaUrl,
+		mediaAlt,
+		addressBarUrl,
+		minWidth,
+		maxWidth,
+	} = attributes;
+
+	const inlineStyles = {};
+	if ( minWidth ) {
+		inlineStyles.minWidth = minWidth;
+	}
+	if ( maxWidth ) {
+		inlineStyles.maxWidth = maxWidth;
+	}
+
+	const blockProps = useBlockProps( {
+		className: `tdf-frame tdf-frame--${ frameType }`,
+		style: inlineStyles,
+	} );
+
+	const onSelectMedia = ( media ) => {
+		setAttributes( {
+			mediaId: media.id,
+			mediaUrl: media.url,
+			mediaAlt: media.alt || '',
+		} );
+	};
+
+	const onRemoveMedia = () => {
+		setAttributes( {
+			mediaId: 0,
+			mediaUrl: '',
+			mediaAlt: '',
+		} );
+	};
+
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody
+					title={ __( 'Frame Settings', 'telex-device-frames' ) }
+					initialOpen={ true }
+				>
+					<SelectControl
+						label={ __( 'Frame Type', 'telex-device-frames' ) }
+						value={ frameType }
+						options={ FRAME_OPTIONS }
+						onChange={ ( value ) =>
+							setAttributes( { frameType: value } )
+						}
+					/>
+					{ frameType === 'browser' && (
+						<TextControl
+							label={ __(
+								'Address Bar URL',
+								'telex-device-frames'
+							) }
+							value={ addressBarUrl }
+							onChange={ ( value ) =>
+								setAttributes( { addressBarUrl: value } )
+							}
+						/>
+					) }
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Size Constraints', 'telex-device-frames' ) }
+					initialOpen={ false }
+				>
+					<UnitControl
+						label={ __( 'Min Width', 'telex-device-frames' ) }
+						value={ minWidth }
+						units={ WIDTH_UNITS }
+						onChange={ ( value ) =>
+							setAttributes( { minWidth: value || '' } )
+						}
+						min={ 0 }
+					/>
+					<div style={ { marginTop: '16px' } }>
+						<UnitControl
+							label={ __( 'Max Width', 'telex-device-frames' ) }
+							value={ maxWidth }
+							units={ WIDTH_UNITS }
+							onChange={ ( value ) =>
+								setAttributes( { maxWidth: value || '' } )
+							}
+							min={ 0 }
+						/>
+					</div>
+					{ ( minWidth || maxWidth ) && (
+						<div style={ { marginTop: '12px' } }>
+							<Button
+								variant="link"
+								isDestructive
+								onClick={ () =>
+									setAttributes( {
+										minWidth: '',
+										maxWidth: '',
+									} )
+								}
+							>
+								{ __(
+									'Reset size constraints',
+									'telex-device-frames'
+								) }
+							</Button>
+						</div>
+					) }
+				</PanelBody>
+			</InspectorControls>
+			<BlockControls>
+				<ToolbarGroup>
+					{ FRAME_OPTIONS.map( ( option ) => (
+						<ToolbarButton
+							key={ option.value }
+							label={ option.label }
+							showTooltip={ true }
+							isPressed={ frameType === option.value }
+							onClick={ () =>
+								setAttributes( { frameType: option.value } )
+							}
+						>
+							{ FRAME_ICONS[ option.value ] }
+						</ToolbarButton>
+					) ) }
+				</ToolbarGroup>
+			</BlockControls>
+			<div { ...blockProps }>
+				{ frameType === 'browser' && (
+					<BrowserChrome addressBarUrl={ addressBarUrl } />
+				) }
+				<DeviceFrame frameType={ frameType }>
+					{ mediaUrl ? (
+						<div className="tdf-image-wrapper">
+							<img
+								src={ mediaUrl }
+								alt={ mediaAlt }
+								className="tdf-image"
+							/>
+						</div>
+					) : (
+						<MediaUploadCheck>
+							<MediaUpload
+								onSelect={ onSelectMedia }
+								allowedTypes={ [ 'image' ] }
+								value={ mediaId }
+								render={ ( { open } ) => (
+									<Placeholder
+										icon="format-image"
+										label={ __(
+											'Device Frame Showcase',
+											'telex-device-frames'
+										) }
+										instructions={ __(
+											'Upload or select a screenshot to display inside the device frame.',
+											'telex-device-frames'
+										) }
+									>
+										<Button
+											variant="primary"
+											onClick={ open }
+										>
+											{ __(
+												'Select Image',
+												'telex-device-frames'
+											) }
+										</Button>
+									</Placeholder>
+								) }
+							/>
+						</MediaUploadCheck>
+					) }
+				</DeviceFrame>
+				{ mediaUrl && (
+					<MediaUploadCheck>
+						<MediaUpload
+							onSelect={ onSelectMedia }
+							allowedTypes={ [ 'image' ] }
+							value={ mediaId }
+							render={ ( { open } ) => (
+								<div className="tdf-replace-controls">
+									<Button
+										variant="secondary"
+										onClick={ open }
+										size="small"
+									>
+										{ __(
+											'Replace',
+											'telex-device-frames'
+										) }
+									</Button>
+									<Button
+										variant="link"
+										isDestructive
+										onClick={ onRemoveMedia }
+										size="small"
+									>
+										{ __(
+											'Remove',
+											'telex-device-frames'
+										) }
+									</Button>
+								</div>
+							) }
+						/>
+					</MediaUploadCheck>
+				) }
+			</div>
+		</>
+	);
+}
+]]></content>
+  </file>
+  <file path="src/save.js">
+    <description>Save returns null since this is a dynamic block.</description>
+    <content><![CDATA[
+]]></content>
+  </file>
+  <file path="src/style.scss">
+    <description>Shared styles for both editor and frontend &#x2014; device frames, browser chrome, and scrollable viewports.</description>
+    <content><![CDATA[
+$browser-chrome-bg: #e8e8e8;
+$browser-chrome-dark: #ddd;
+$device-color: #1a1a1a;
+$device-bezel: #2d2d2d;
+$device-screen-bg: #000;
+$macbook-base: #c4c4c4;
+$radius-browser: 8px;
+$radius-iphone: 40px;
+$radius-macbook: 12px;
+$radius-ipad: 20px;
+$radius-android: 32px;
+
+.wp-block-telex-block-telex-device-frames {
+	max-width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+
+	&.tdf-frame--browser {
+		max-width: 960px;
+	}
+
+	&.tdf-frame--iphone {
+		max-width: 375px;
+		min-width: 260px;
+	}
+
+	&.tdf-frame--macbook {
+		max-width: 800px;
+		min-width: 400px;
+	}
+
+	&.tdf-frame--ipad {
+		max-width: 600px;
+		min-width: 320px;
+	}
+
+	&.tdf-frame--android {
+		max-width: 370px;
+		min-width: 260px;
+	}
+}
+
+/* ===========================
+   Browser Chrome
+   =========================== */
+
+.tdf-browser-chrome {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: $browser-chrome-bg;
+	padding: 10px 16px;
+	border-radius: $radius-browser $radius-browser 0 0;
+}
+
+.tdf-browser-dots {
+	display: flex;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.tdf-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	display: block;
+
+	&--red {
+		background: #ff5f56;
+	}
+
+	&--yellow {
+		background: #ffbd2e;
+	}
+
+	&--green {
+		background: #27c93f;
+	}
+}
+
+.tdf-browser-address-bar {
+	flex: 1;
+	background: #fff;
+	border-radius: 5px;
+	padding: 5px 12px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #666;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tdf-address-text {
+	user-select: none;
+	pointer-events: none;
+}
+
+/* Browser image — no bounding frame */
+.tdf-frame--browser .tdf-image-wrapper {
+	line-height: 0;
+}
+
+.tdf-frame--browser .tdf-image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* ===========================
+   Device Frames
+   =========================== */
+
+.tdf-device {
+	background: $device-color;
+	position: relative;
+}
+
+.tdf-device-screen {
+	background: $device-screen-bg;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.tdf-device-viewport {
+	overflow-y: auto;
+	overflow-x: hidden;
+	-webkit-overflow-scrolling: touch;
+	flex: 1 1 auto;
+}
+
+.tdf-device-viewport .tdf-image-wrapper {
+	line-height: 0;
+}
+
+.tdf-device-viewport .tdf-image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Scrollbar styling for viewports */
+.tdf-device-viewport {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+
+	&::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: rgba(255, 255, 255, 0.3);
+		border-radius: 2px;
+	}
+}
+
+/* ===========================
+   iPhone — 9:19.5 screen ratio
+   =========================== */
+
+.tdf-device--iphone {
+	border-radius: $radius-iphone;
+	padding: 16px;
+
+	.tdf-device-screen {
+		border-radius: calc(#{$radius-iphone} - 12px);
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 9 / 19.5;
+	}
+}
+
+.tdf-iphone-notch {
+	width: 120px;
+	height: 28px;
+	background: $device-color;
+	border-radius: 0 0 18px 18px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+	flex-shrink: 0;
+}
+
+.tdf-home-indicator {
+	width: 36%;
+	height: 5px;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
+	margin: 8px auto;
+	flex-shrink: 0;
+}
+
+/* ===========================
+   MacBook — 16:10 screen ratio
+   =========================== */
+
+.tdf-device--macbook {
+	border-radius: $radius-macbook $radius-macbook 0 0;
+	padding: 14px 14px 0;
+	background: $device-bezel;
+
+	.tdf-device-screen {
+		border-radius: 4px 4px 0 0;
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 16 / 10;
+	}
+}
+
+.tdf-macbook-base {
+	background: $macbook-base;
+	height: 16px;
+	border-radius: 0 0 4px 4px;
+	position: relative;
+	margin-top: 0;
+
+	/* Slight wider base */
+	margin-left: -24px;
+	margin-right: -24px;
+	border-radius: 0 0 8px 8px;
+}
+
+.tdf-macbook-notch {
+	width: 20%;
+	height: 4px;
+	background: #b0b0b0;
+	border-radius: 0 0 4px 4px;
+	margin: 0 auto;
+}
+
+/* ===========================
+   iPad — 3:4 screen ratio (portrait)
+   =========================== */
+
+.tdf-device--ipad {
+	border-radius: $radius-ipad;
+	padding: 20px;
+
+	.tdf-device-screen {
+		border-radius: 6px;
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 3 / 4;
+	}
+}
+
+/* ===========================
+   Android — 9:20 screen ratio
+   =========================== */
+
+.tdf-device--android {
+	border-radius: $radius-android;
+	padding: 14px;
+
+	.tdf-device-screen {
+		border-radius: calc(#{$radius-android} - 10px);
+	}
+
+	.tdf-device-viewport {
+		aspect-ratio: 9 / 20;
+	}
+}
+
+.tdf-android-camera {
+	width: 12px;
+	height: 12px;
+	background: $device-bezel;
+	border-radius: 50%;
+	margin: 8px auto;
+	flex-shrink: 0;
+}
+
+.tdf-android-nav {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	padding: 8px 0;
+	flex-shrink: 0;
+
+	span {
+		display: block;
+		width: 10px;
+		height: 10px;
+		border: 1.5px solid rgba(255, 255, 255, 0.3);
+		border-radius: 50%;
+
+		&:first-child {
+			border-radius: 2px;
+		}
+
+		&:last-child {
+			border-radius: 50%;
+			border: none;
+			width: 0;
+			height: 0;
+			border-left: 6px solid rgba(255, 255, 255, 0.3);
+			border-top: 5px solid transparent;
+			border-bottom: 5px solid transparent;
+		}
+	}
+}
+
+/* ===========================
+   Placeholder in devices
+   =========================== */
+
+.tdf-device .components-placeholder {
+	min-height: 200px;
+	border-radius: 0;
+}
+]]></content>
+  </file>
+  <file path="src/editor.scss">
+    <description>Editor-only styles for replace/remove controls.</description>
+    <content><![CDATA[
+.wp-block-telex-block-telex-device-frames {
+	position: relative;
+
+	.tdf-replace-controls {
+		display: flex;
+		gap: 8px;
+		justify-content: center;
+		padding: 8px 0;
+	}
+}
+]]></content>
+  </file>
+  <file path="src/view.js">
+    <description>Frontend JavaScript to enable smooth scrolling interaction in device viewports.</description>
+    <content><![CDATA[
+( function () {
+	'use strict';
+
+	function initDeviceFrames() {
+		var viewports = document.querySelectorAll(
+			'.wp-block-telex-block-telex-device-frames .tdf-device-viewport'
+		);
+
+		viewports.forEach( function ( viewport ) {
+			// Scroll to top initially
+			viewport.scrollTop = 0;
+
+			// Optional: add a subtle scroll hint animation
+			var image = viewport.querySelector( '.tdf-image' );
+			if ( ! image ) {
+				return;
+			}
+
+			image.addEventListener( 'load', function () {
+				if ( viewport.scrollHeight > viewport.clientHeight ) {
+					viewport.classList.add( 'tdf-scrollable' );
+				}
+			} );
+
+			// If already loaded
+			if ( image.complete && viewport.scrollHeight > viewport.clientHeight ) {
+				viewport.classList.add( 'tdf-scrollable' );
+			}
+		} );
+	}
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', initDeviceFrames );
+	} else {
+		initDeviceFrames();
+	}
+} )();
+]]></content>
+  </file>
+  <file path="src/render.php">
+    <description>Dynamic render callback for the block frontend output.</description>
+    <content><![CDATA[<?php
+/**
+ * Render callback for the Device Frame Showcase block.
+ *
+ * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Block content.
+ * @param WP_Block $block      Block instance.
+ */
+
+$frame_type     = isset( $attributes['frameType'] ) ? $attributes['frameType'] : 'browser';
+$media_url      = isset( $attributes['mediaUrl'] ) ? $attributes['mediaUrl'] : '';
+$media_alt      = isset( $attributes['mediaAlt'] ) ? $attributes['mediaAlt'] : '';
+$address_bar    = isset( $attributes['addressBarUrl'] ) ? $attributes['addressBarUrl'] : 'https://example.com';
+$min_width      = isset( $attributes['minWidth'] ) ? $attributes['minWidth'] : '';
+$max_width      = isset( $attributes['maxWidth'] ) ? $attributes['maxWidth'] : '';
+
+if ( empty( $media_url ) ) {
+	return;
+}
+
+$inline_styles = '';
+if ( ! empty( $min_width ) ) {
+	$inline_styles .= 'min-width:' . esc_attr( $min_width ) . ';';
+}
+if ( ! empty( $max_width ) ) {
+	$inline_styles .= 'max-width:' . esc_attr( $max_width ) . ';';
+}
+
+$wrapper_attributes = get_block_wrapper_attributes(
+	array(
+		'class' => 'tdf-frame tdf-frame--' . esc_attr( $frame_type ),
+		'style' => $inline_styles,
+	)
+);
+
+$image_markup = sprintf(
+	'<div class="tdf-image-wrapper"><img class="tdf-image" src="%s" alt="%s" loading="lazy" /></div>',
+	esc_url( $media_url ),
+	esc_attr( $media_alt )
+);
+?>
+<div <?php echo $wrapper_attributes; ?>>
+<?php if ( 'browser' === $frame_type ) : ?>
+	<div class="tdf-browser-chrome">
+		<div class="tdf-browser-dots">
+			<span class="tdf-dot tdf-dot--red"></span>
+			<span class="tdf-dot tdf-dot--yellow"></span>
+			<span class="tdf-dot tdf-dot--green"></span>
+		</div>
+		<div class="tdf-browser-address-bar">
+			<span class="tdf-address-text"><?php echo esc_html( $address_bar ); ?></span>
+		</div>
+	</div>
+	<?php echo $image_markup; ?>
+<?php else : ?>
+	<div class="tdf-device tdf-device--<?php echo esc_attr( $frame_type ); ?>">
+		<div class="tdf-device-screen">
+			<?php if ( 'iphone' === $frame_type ) : ?>
+				<div class="tdf-iphone-notch"></div>
+			<?php elseif ( 'android' === $frame_type ) : ?>
+				<div class="tdf-android-camera"></div>
+			<?php endif; ?>
+			<div class="tdf-device-viewport">
+				<?php echo $image_markup; ?>
+			</div>
+			<?php if ( 'iphone' === $frame_type || 'ipad' === $frame_type ) : ?>
+				<div class="tdf-home-indicator"></div>
+			<?php endif; ?>
+			<?php if ( 'android' === $frame_type ) : ?>
+				<div class="tdf-android-nav">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+			<?php endif; ?>
+		</div>
+		<?php if ( 'macbook' === $frame_type ) : ?>
+			<div class="tdf-macbook-base">
+				<div class="tdf-macbook-notch"></div>
+			</div>
+		<?php endif; ?>
+	</div>
+<?php endif; ?>
+</div>
+]]></content>
+  </file>
+  <file path="package.json">
+    <description>Package configuration for build scripts.</description>
+    <content><![CDATA[
+{
+	"name": "telex-device-frames",
+	"version": "0.1.0",
+	"description": "Display screenshots inside beautiful device frames — browser, iPhone, MacBook, iPad, and Android.",
+	"author": "WordPress Telex",
+	"license": "GPL-2.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"build": "wp-scripts build",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"start": "wp-scripts start"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.15.0"
+	}
+}
+]]></content>
+  </file>
+</artefact>
