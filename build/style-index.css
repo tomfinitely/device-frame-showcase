@@ -1,1 +1,261 @@
-.wp-block-device-frame-showcase{margin-left:auto;margin-right:auto;max-width:100%}.wp-block-device-frame-showcase.tdf-frame--browser{max-width:960px}.wp-block-device-frame-showcase.tdf-frame--iphone{max-width:375px;min-width:260px}.wp-block-device-frame-showcase.tdf-frame--macbook{max-width:800px;min-width:400px}.wp-block-device-frame-showcase.tdf-frame--ipad{max-width:600px;min-width:320px}.wp-block-device-frame-showcase.tdf-frame--android{max-width:370px;min-width:260px}.tdf-browser-chrome{align-items:center;background:#e8e8e8;border-radius:8px 8px 0 0;display:flex;gap:12px;padding:10px 16px}.tdf-browser-dots{display:flex;flex-shrink:0;gap:6px}.tdf-dot{border-radius:50%;display:block;height:12px;width:12px}.tdf-dot--red{background:#ff5f56}.tdf-dot--yellow{background:#ffbd2e}.tdf-dot--green{background:#27c93f}.tdf-browser-address-bar{background:#fff;border-radius:5px;color:#666;flex:1;font-size:12px;line-height:1.4;overflow:hidden;padding:5px 12px;text-overflow:ellipsis;white-space:nowrap}.tdf-address-text{pointer-events:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.tdf-frame--browser .tdf-image-wrapper{line-height:0}.tdf-frame--browser .tdf-image{display:block;height:auto;width:100%}.tdf-device{background:#1a1a1a;position:relative}.tdf-device-screen{background:#000;display:flex;flex-direction:column;overflow:hidden;position:relative}.tdf-device-viewport{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}.tdf-device-viewport .tdf-image-wrapper{line-height:0}.tdf-device-viewport .tdf-image{display:block;height:auto;width:100%}.tdf-device-viewport{scrollbar-color:hsla(0,0%,100%,.3) transparent;scrollbar-width:thin}.tdf-device-viewport::-webkit-scrollbar{width:4px}.tdf-device-viewport::-webkit-scrollbar-track{background:transparent}.tdf-device-viewport::-webkit-scrollbar-thumb{background:hsla(0,0%,100%,.3);border-radius:2px}.tdf-device--iphone{border-radius:40px;padding:16px}.tdf-device--iphone .tdf-device-screen{border-radius:28px}.tdf-device--iphone .tdf-device-viewport{aspect-ratio:9/19.5}.tdf-iphone-notch{background:#1a1a1a;border-radius:0 0 18px 18px;flex-shrink:0;height:28px;margin:0 auto;position:relative;width:120px;z-index:2}.tdf-home-indicator{background:hsla(0,0%,100%,.3);border-radius:3px;flex-shrink:0;height:5px;margin:8px auto;width:36%}.tdf-device--macbook{background:#2d2d2d;border-radius:12px 12px 0 0;padding:14px 14px 0}.tdf-device--macbook .tdf-device-screen{border-radius:4px 4px 0 0}.tdf-device--macbook .tdf-device-viewport{aspect-ratio:16/10}.tdf-macbook-base{background:#c4c4c4;border-radius:0 0 4px 4px;border-radius:0 0 8px 8px;height:16px;margin-left:-24px;margin-right:-24px;margin-top:0;position:relative}.tdf-macbook-notch{background:#b0b0b0;border-radius:0 0 4px 4px;height:4px;margin:0 auto;width:20%}.tdf-device--ipad{border-radius:20px;padding:20px}.tdf-device--ipad .tdf-device-screen{border-radius:6px}.tdf-device--ipad .tdf-device-viewport{aspect-ratio:3/4}.tdf-device--android{border-radius:32px;padding:14px}.tdf-device--android .tdf-device-screen{border-radius:22px}.tdf-device--android .tdf-device-viewport{aspect-ratio:9/20}.tdf-android-camera{background:#2d2d2d;border-radius:50%;flex-shrink:0;height:12px;margin:8px auto;width:12px}.tdf-android-nav{display:flex;flex-shrink:0;gap:20px;justify-content:center;padding:8px 0}.tdf-android-nav span{border:1.5px solid hsla(0,0%,100%,.3);border-radius:50%;display:block;height:10px;width:10px}.tdf-android-nav span:first-child{border-radius:2px}.tdf-android-nav span:last-child{border:5px solid transparent;border-left:6px solid hsla(0,0%,100%,.3);border-radius:50%;border-right:none;height:0;width:0}.tdf-device .components-placeholder{border-radius:0;min-height:200px}
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/style.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+.wp-block-device-frame-showcase {
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.wp-block-device-frame-showcase.tdf-frame--browser {
+  max-width: 960px;
+}
+.wp-block-device-frame-showcase.tdf-frame--iphone {
+  max-width: 375px;
+  min-width: 260px;
+}
+.wp-block-device-frame-showcase.tdf-frame--macbook {
+  max-width: 800px;
+  min-width: 400px;
+}
+.wp-block-device-frame-showcase.tdf-frame--ipad {
+  max-width: 600px;
+  min-width: 320px;
+}
+.wp-block-device-frame-showcase.tdf-frame--android {
+  max-width: 370px;
+  min-width: 260px;
+}
+/* ===========================
+   Browser Chrome
+   =========================== */
+.tdf-browser-chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #e8e8e8;
+  padding: 10px 16px;
+  border-radius: 8px 8px 0 0;
+}
+.tdf-browser-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tdf-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+.tdf-dot--red {
+  background: #ff5f56;
+}
+.tdf-dot--yellow {
+  background: #ffbd2e;
+}
+.tdf-dot--green {
+  background: #27c93f;
+}
+.tdf-browser-address-bar {
+  flex: 1;
+  background: #fff;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #666;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tdf-address-text {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  pointer-events: none;
+}
+/* Browser image — no bounding frame */
+.tdf-frame--browser .tdf-image-wrapper {
+  line-height: 0;
+}
+.tdf-frame--browser .tdf-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* ===========================
+   Device Frames
+   =========================== */
+.tdf-device {
+  background: #1a1a1a;
+  position: relative;
+}
+.tdf-device-screen {
+  background: #000;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tdf-device-viewport {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+}
+.tdf-device-viewport .tdf-image-wrapper {
+  line-height: 0;
+}
+.tdf-device-viewport .tdf-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Scrollbar styling for viewports */
+.tdf-device-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+.tdf-device-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+.tdf-device-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tdf-device-viewport::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+/* ===========================
+   iPhone — 9:19.5 screen ratio
+   =========================== */
+.tdf-device--iphone {
+  border-radius: 40px;
+  padding: 16px;
+}
+.tdf-device--iphone .tdf-device-screen {
+  border-radius: calc(40px - 12px);
+}
+.tdf-device--iphone .tdf-device-viewport {
+  aspect-ratio: 9/19.5;
+}
+.tdf-iphone-notch {
+  width: 120px;
+  height: 28px;
+  background: #1a1a1a;
+  border-radius: 0 0 18px 18px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.tdf-home-indicator {
+  width: 36%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+/* ===========================
+   MacBook — 16:10 screen ratio
+   =========================== */
+.tdf-device--macbook {
+  border-radius: 12px 12px 0 0;
+  padding: 14px 14px 0;
+  background: #2d2d2d;
+}
+.tdf-device--macbook .tdf-device-screen {
+  border-radius: 4px 4px 0 0;
+}
+.tdf-device--macbook .tdf-device-viewport {
+  aspect-ratio: 16/10;
+}
+.tdf-macbook-base {
+  background: #c4c4c4;
+  height: 16px;
+  border-radius: 0 0 4px 4px;
+  position: relative;
+  margin-top: 0;
+  /* Slight wider base */
+  margin-left: -24px;
+  margin-right: -24px;
+  border-radius: 0 0 8px 8px;
+}
+.tdf-macbook-notch {
+  width: 20%;
+  height: 4px;
+  background: #b0b0b0;
+  border-radius: 0 0 4px 4px;
+  margin: 0 auto;
+}
+/* ===========================
+   iPad — 3:4 screen ratio (portrait)
+   =========================== */
+.tdf-device--ipad {
+  border-radius: 20px;
+  padding: 20px;
+}
+.tdf-device--ipad .tdf-device-screen {
+  border-radius: 6px;
+}
+.tdf-device--ipad .tdf-device-viewport {
+  aspect-ratio: 3/4;
+}
+/* ===========================
+   Android — 9:20 screen ratio
+   =========================== */
+.tdf-device--android {
+  border-radius: 32px;
+  padding: 14px;
+}
+.tdf-device--android .tdf-device-screen {
+  border-radius: calc(32px - 10px);
+}
+.tdf-device--android .tdf-device-viewport {
+  aspect-ratio: 9/20;
+}
+.tdf-android-camera {
+  width: 12px;
+  height: 12px;
+  background: #2d2d2d;
+  border-radius: 50%;
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+.tdf-android-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+.tdf-android-nav span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+.tdf-android-nav span:first-child {
+  border-radius: 2px;
+}
+.tdf-android-nav span:last-child {
+  border-radius: 50%;
+  border: none;
+  width: 0;
+  height: 0;
+  border-left: 6px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+/* ===========================
+   Placeholder in devices
+   =========================== */
+.tdf-device .components-placeholder {
+  min-height: 200px;
+  border-radius: 0;
+}
+
+/*# sourceMappingURL=style-index.css.map*/
